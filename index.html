@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aedan Bingham</title>
+  <title>Papers | Aedan Bingham</title>
+  <meta name="description" content="Robotics papers by Aedan Bingham: swarm defense, robotic arm sorting, and autonomous TurtleBot navigation. Read them in the browser or download the PDFs."/>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --bg: #0d0d1a;
       --card: #1a1a35;
+      --card-2: #141429;
       --neon-green: #39ff14;
       --neon-cyan: #00f5ff;
       --neon-pink: #ff2d78;
       --neon-yellow: #ffe600;
-      --neon-orange: #ff5f1f;     
-      --neon-red: #ff3131;
+      --neon-orange: #ff5f1f;
       --neon-purple: #b967ff;
       --text: #e8e8ff;
       --muted: #7a7aaa;
@@ -28,23 +29,6 @@
       color: var(--text);
       font-family: 'Nunito', sans-serif;
       overflow-x: hidden;
-      border: 3px solid transparent;
-      background-clip: padding-box;
-      box-shadow: 0 0 0 3px rgba(0,245,255,0.15), 0 0 60px rgba(0,245,255,0.05) inset;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 4px;
-      border: 1px solid rgba(0,245,255,0.08);
-      border-radius: 4px;
-      pointer-events: none;
-      z-index: 9999;
-      box-shadow:
-        0 0 30px rgba(0,245,255,0.04) inset,
-        0 0 1px rgba(0,245,255,0.3),
-        inset 0 0 80px rgba(57,255,20,0.02);
     }
 
     body::before {
@@ -64,398 +48,224 @@
         radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
         radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
         radial-gradient(1.5px 1.5px at 20% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 92% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 45% 45%, rgba(255,255,255,0.25) 0%, transparent 100%),
-        radial-gradient(1px 1px at 65% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,0.2) 0%, transparent 100%);
+        radial-gradient(1.5px 1.5px at 92% 10%, rgba(255,255,255,0.4) 0%, transparent 100%);
       background-size: 60px 60px, 60px 60px, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
-        auto, auto, auto, auto, auto, auto, auto, auto, auto, auto;
+        auto, auto, auto, auto, auto, auto, auto;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* NAV */
+    /* NAV (same as homepage) */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
       padding: 1rem 2rem;
       background: rgba(13,13,26,0.88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(0,245,255,0.15);
     }
-    
     .nav-logo {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.65rem;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 10px var(--neon-cyan);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      font-family: 'Press Start 2P', monospace; font-size: 0.65rem;
+      color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan);
+      text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
     }
     .nav-logo svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-    
     .nav-links { display: flex; gap: 1.5rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.85rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--neon-green); }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-green); }
 
-    /* HERO */
-    .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* HEADER */
+    .page-head {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 8rem 2rem 2.5rem;
       text-align: center;
-      padding: 6rem 2rem 4rem;
     }
-
-    .hero-icon {
-      width: 5rem; height: 5rem;
-      margin: 0 auto 1.5rem;
-      display: block;
-      color: var(--neon-cyan);
-      filter: drop-shadow(0 0 20px var(--neon-cyan));
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-18px); }
-    }
-
-    .hero h1 {
+    .page-head h1 {
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      font-size: clamp(1.1rem, 3.5vw, 1.9rem);
       line-height: 1.6;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0,245,255,0.3);
+      color: var(--neon-orange);
+      text-shadow: 0 0 20px var(--neon-orange), 0 0 40px rgba(255,95,31,0.3);
       margin-bottom: 1rem;
       animation: fadeUp 0.8s ease both;
     }
-
-    .hero .subtitle {
-      font-size: 1.1rem; color: var(--muted); max-width: 500px; line-height: 1.7;
+    .page-head p {
+      color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.7;
       animation: fadeUp 0.8s 0.2s ease both;
     }
-
-    .hero-btns {
-      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
-      animation: fadeUp 0.8s 0.4s ease both;
-    }
-
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .btn {
-      display: inline-block; padding: 0.75rem 1.75rem; border-radius: 6px;
-      font-family: 'Press Start 2P', monospace; font-size: 0.55rem;
-      text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
-      cursor: pointer; border: none;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary { background: var(--neon-green); color: #0d0d1a; box-shadow: 0 0 20px rgba(57,255,20,0.4); }
-    .btn-primary:hover { box-shadow: 0 0 35px rgba(57,255,20,0.7); }
-    .btn-outline { background: transparent; color: var(--neon-cyan); border: 2px solid var(--neon-cyan); box-shadow: 0 0 15px rgba(0,245,255,0.2); }
-    .btn-outline:hover { box-shadow: 0 0 30px rgba(0,245,255,0.5); }
-
-    /* SECTIONS */
-    section { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 5rem 2rem; }
+    section { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 1.5rem 2rem 4rem; scroll-margin-top: 4.5rem; }
 
     .section-title {
       font-family: 'Press Start 2P', monospace;
       font-size: clamp(0.8rem, 2.5vw, 1.1rem);
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
       display: flex; align-items: center; gap: 1rem;
     }
     .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: 0.3; }
-
-    .title-green  { color: var(--neon-green);  text-shadow: 0 0 10px var(--neon-green); }
-    .title-pink   { color: var(--neon-pink);   text-shadow: 0 0 10px var(--neon-pink); }
-    .title-yellow { color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow); }
     .title-orange { color: var(--neon-orange); text-shadow: 0 0 10px var(--neon-orange); }
     .title-cyan   { color: var(--neon-cyan);   text-shadow: 0 0 10px var(--neon-cyan); }
-    .title-explore { color: var(--neon-purple); text-shadow: 0 0 10px var(--neon-purple); }
 
-    /* ABOUT */
-    .about-card {
-      background: var(--card); border: 1px solid rgba(0,245,255,0.15); border-radius: 16px;
-      padding: 2rem; overflow: hidden;
-    }
-    .about-img {
-      float: left;
-      width: 220px;
-      height: 220px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 10px;
-      margin: 0 1.75rem 1rem 0;
-      border: 2px solid rgba(0,245,255,0.2);
-      box-shadow: 0 0 20px rgba(0,245,255,0.1);
-    }
-    .about-text p { color: var(--text); line-height: 1.8; font-size: 1rem; margin-bottom: 1rem; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-card::after { content: ''; display: table; clear: both; }
+    /* PAPER CARDS */
+    .papers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
 
-    /* EDUCATION */
-    .edu-list { display: flex; flex-direction: column; gap: 1.25rem; }
-
-    .edu-card {
-      background: var(--card); border: 1px solid rgba(57,255,20,0.15);
-      border-left: 4px solid var(--neon-green); border-radius: 12px;
-      padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s;
-      overflow: hidden;
+    .paper-card {
+      --accent: var(--neon-orange);
+      --accent-rgb: 255,95,31;
+      background: var(--card);
+      border: 1px solid rgba(var(--accent-rgb),0.2);
+      border-radius: 16px;
+      padding: 1.6rem;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .edu-card:hover { transform: translateX(6px); box-shadow: -4px 0 20px rgba(57,255,20,0.2); }
-
-    .edu-seal {
-      float: right;
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 8px;
-      margin: 0 0 0.75rem 1.25rem;
-      border: 1px solid rgba(57,255,20,0.2);
-      box-shadow: 0 0 15px rgba(57,255,20,0.1);
-    }
-    .edu-card::after { content: ''; display: table; clear: both; }
-
-    .edu-card-flex {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      overflow: visible;
-    }
-    .edu-card-flex .edu-card-body {
-      flex: 1;
-      min-width: 0;
-    }
-    .edu-card-flex .edu-seal-right {
-      flex-shrink: 0;
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 8px;
-      border: 1px solid rgba(57,255,20,0.2);
-      box-shadow: 0 0 15px rgba(57,255,20,0.1);
-      align-self: center;
-    }
-
-    .edu-card-body { display: flex; align-items: flex-start; gap: 1rem; }
-    .edu-icon { width: 1.4rem; height: 1.4rem; flex-shrink: 0; color: var(--neon-green); margin-top: 0.2rem; }
-    .edu-degree { font-weight: 800; font-size: 1.05rem; color: var(--neon-green); margin-bottom: 0.25rem; }
-    .edu-school { font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
-    .edu-year   { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
-
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-
-    .project-card {
-      background: var(--card); border: 1px solid rgba(255,45,120,0.15); border-radius: 16px;
-      padding: 1.75rem; transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
-    }
-    .project-card::before {
+    .paper-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      background: linear-gradient(90deg, var(--accent), var(--neon-cyan));
     }
-    .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(255,45,120,0.2); }
-    .project-icon { width: 2.2rem; height: 2.2rem; margin-bottom: 1rem; color: var(--neon-pink); }
-    .project-title { font-weight: 800; font-size: 1.1rem; color: var(--neon-pink); margin-bottom: 0.5rem; }
-    .project-desc  { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
-    .project-tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .paper-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(var(--accent-rgb),0.18); }
+    .paper-card.selected {
+      border-color: rgba(var(--accent-rgb),0.7);
+      box-shadow: 0 0 0 1px rgba(var(--accent-rgb),0.5), 0 0 30px rgba(var(--accent-rgb),0.25);
+    }
+    .paper-card.c-pink   { --accent: var(--neon-pink);   --accent-rgb: 255,45,120; }
+    .paper-card.c-green  { --accent: var(--neon-green);  --accent-rgb: 57,255,20; }
+    .paper-card.c-purple { --accent: var(--neon-purple); --accent-rgb: 185,103,255; }
+
+    .paper-course {
+      font-family: 'Press Start 2P', monospace; font-size: 0.5rem; letter-spacing: 0.05em;
+      color: var(--accent); margin-bottom: 0.9rem; line-height: 1.8;
+    }
+    .paper-title { font-weight: 800; font-size: 1.12rem; line-height: 1.35; color: var(--text); margin-bottom: 0.5rem; }
+    .paper-authors { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; }
+    .paper-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .paper-abstract { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+    .paper-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
     .tag {
-      background: rgba(255,45,120,0.1); border: 1px solid rgba(255,45,120,0.3);
-      color: var(--neon-pink); font-size: 0.7rem; font-weight: 700;
+      background: rgba(var(--accent-rgb),0.1); border: 1px solid rgba(var(--accent-rgb),0.3);
+      color: var(--accent); font-size: 0.7rem; font-weight: 700;
       padding: 0.2rem 0.6rem; border-radius: 20px;
     }
-
-    .project-video {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-      box-shadow: 0 0 20px rgba(255,45,120,0.2);
-      margin-top: 0.5rem;
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .paper-extra { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.9rem; }
+    .paper-extra a {
+      color: var(--muted); font-size: 0.78rem; font-weight: 700; text-decoration: none;
+      border-bottom: 1px solid rgba(122,122,170,0.4); transition: color 0.2s;
     }
+    .paper-extra a:hover { color: var(--accent); }
 
-    /* EXPLORATORY PROJECTS */
-    .explore-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .explore-card {
-      background: var(--card); border: 1px solid rgba(185,103,255,0.2); border-radius: 16px;
-      padding: 1.75rem; transition: box-shadow 0.2s; position: relative; overflow: hidden;
+    /* BUTTONS */
+    .pbtn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+      padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;
+      text-decoration: none; transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      border: 1px solid transparent; line-height: 1;
     }
-    .explore-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
-    }
-    .explore-card:hover { box-shadow: 0 12px 30px rgba(185,103,255,0.18); }
-    .explore-title { font-weight: 800; font-size: 1.15rem; color: var(--neon-purple); margin-bottom: 0.5rem; }
-    .explore-desc  { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .pbtn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .pbtn:hover { transform: translateY(-2px); }
+    .pbtn-solid { background: var(--accent); color: #0d0d1a; box-shadow: 0 0 16px rgba(var(--accent-rgb),0.35); }
+    .pbtn-solid:hover { box-shadow: 0 0 28px rgba(var(--accent-rgb),0.6); }
+    .pbtn-ghost { background: transparent; color: var(--accent); border-color: rgba(var(--accent-rgb),0.5); }
+    .pbtn-ghost:hover { background: rgba(var(--accent-rgb),0.08); box-shadow: 0 0 14px rgba(var(--accent-rgb),0.35); }
 
-    .explore-map-wrap {
-      width: 100%;
-      border-radius: 10px;
+    /* VIEWER */
+    .viewer {
+      --accent: var(--neon-cyan); --accent-rgb: 0,245,255;
+      background: var(--card);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(185,103,255,0.25);
-      box-shadow: 0 0 25px rgba(185,103,255,0.12);
-      margin-bottom: 1.25rem;
+      box-shadow: 0 0 30px rgba(0,245,255,0.06);
+      display: flex; flex-direction: column;
     }
-    .explore-map {
-      width: 100%;
-      height: 520px;
-      border: none;
-      display: block;
-      background: #10101f;
+    .viewer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 0.85rem 1.1rem;
+      background: rgba(13,13,26,0.6);
+      border-bottom: 1px solid rgba(0,245,255,0.15);
+    }
+    .viewer-name { font-weight: 800; font-size: 0.95rem; color: var(--text); min-width: 0; flex: 1 1 260px; }
+    .viewer-name small { display: block; font-weight: 600; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+    .viewer-controls { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .vbtn {
+      background: var(--card-2); color: var(--neon-cyan);
+      border: 1px solid rgba(0,245,255,0.3); border-radius: 8px;
+      height: 2.1rem; min-width: 2.1rem; padding: 0 0.6rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8rem;
+      cursor: pointer; text-decoration: none; transition: box-shadow 0.15s, background 0.15s;
+    }
+    .vbtn:hover { background: rgba(0,245,255,0.08); box-shadow: 0 0 12px rgba(0,245,255,0.3); }
+    .vbtn svg { width: 15px; height: 15px; }
+    .vbtn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+    .page-count, .zoom-level {
+      font-size: 0.8rem; font-weight: 700; color: var(--muted);
+      min-width: 4.2rem; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .zoom-level { min-width: 3.2rem; }
+    .vsep { width: 1px; height: 1.4rem; background: rgba(0,245,255,0.15); margin: 0 0.25rem; }
+
+    .viewer-stage {
+      position: relative;
+      height: min(80vh, 900px);
+      overflow: auto;
+      background:
+        linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px) 0 0 / 40px 40px,
+        #0a0a16;
+      padding: 1.25rem;
+      overscroll-behavior: contain;
+    }
+    .viewer:fullscreen { border-radius: 0; border: none; }
+    .viewer:fullscreen .viewer-stage { height: auto; flex: 1; }
+
+    .pages { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; width: max-content; min-width: 100%; }
+    .page-slot {
+      position: relative; background: #fff; border-radius: 3px; margin: 0 auto;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,245,255,0.12);
+      flex-shrink: 0;
+    }
+    .page-slot canvas { display: block; width: 100%; height: 100%; border-radius: 3px; }
+    .page-slot .pnum {
+      position: absolute; bottom: -1.3rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.68rem; color: var(--muted); font-weight: 700;
     }
 
-    .explore-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .explore-link-btn {
-      display: inline-flex; align-items: center;
-      color: var(--neon-purple); text-decoration: none; font-weight: 700; font-size: 0.8rem;
-      border: 1px solid rgba(185,103,255,0.4); border-radius: 20px;
-      padding: 0.4rem 0.9rem; transition: box-shadow 0.2s, background 0.2s;
+    .viewer-msg {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+      color: var(--muted); font-weight: 700; text-align: center; padding: 2rem;
     }
-    .explore-link-btn:hover { box-shadow: 0 0 14px rgba(185,103,255,0.5); background: rgba(185,103,255,0.08); }
-
-   /* GALLERY */
-.gallery-carousel {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.gallery-track-wrapper {
-  overflow: hidden;
-  flex: 1;
-  border-radius: 12px;
-}
-
-.gallery-track {
-  display: flex;
-  gap: 1rem;
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.gallery-img {
-  width: calc(25% - 0.75rem);
-  flex-shrink: 0;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid rgba(255,45,120,0.15);
-  box-shadow: 0 0 15px rgba(255,45,120,0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.gallery-img:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(255,45,120,0.25);
-}
-
-.gallery-btn {
-  background: var(--card);
-  border: 1px solid rgba(255,45,120,0.3);
-  color: var(--neon-pink);
-  font-size: 2rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  cursor: pointer;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s, box-shadow 0.2s;
-  line-height: 1;
-}
-
-.gallery-btn:hover {
-  background: rgba(255,45,120,0.1);
-  box-shadow: 0 0 20px rgba(255,45,120,0.3);
-}
-
-.gallery-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-}
-
-.gallery-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  border: none;
-  cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-
-.gallery-dot.active {
-  background: var(--neon-pink);
-  box-shadow: 0 0 8px var(--neon-pink);
-}
-
-
-    
-    /* Research */
-    .reu-list { display: flex; flex-direction: column; gap: 1.25rem; }
-
-    .reu-card {
-      background: var(--card); border: 1px solid rgba(255,95,31,0.2);
-      border-left: 4px solid var(--neon-orange); border-radius: 12px;
-      padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s;
-      display: flex; align-items: flex-start; gap: 1rem;
-      box-shadow: inset 0 0 30px rgba(255,95,31,0.05), 0 0 0 0 transparent;
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(0,245,255,0.15); border-top-color: var(--neon-cyan);
+      animation: spin 0.8s linear infinite;
+      filter: drop-shadow(0 0 6px var(--neon-cyan));
     }
-    .reu-card:hover { transform: translateX(6px); box-shadow: -4px 0 20px rgba(255,95,31,0.3), inset 0 0 40px rgba(255,95,31,0.08); }
-    .reu-icon { width: 1.4rem; height: 1.4rem; flex-shrink: 0; color: var(--neon-orange); margin-top: 0.2rem; }
-    .reu-title { font-weight: 800; font-size: 1.05rem; color: var(--neon-orange); margin-bottom: 0.25rem; }
-    .reu-year { font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
-    .reu-description { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
-
-    /* LINKS */
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-
-    .link-card {
-      background: var(--card); border: 1px solid rgba(255,230,0,0.15); border-radius: 14px;
-      padding: 1.5rem; text-align: center; text-decoration: none; color: var(--text);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-    }
-    .link-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255,230,0,0.15); border-color: rgba(255,230,0,0.5); }
-    .link-icon { width: 2rem; height: 2rem; color: var(--neon-yellow); }
-    .link-name { font-weight: 800; font-size: 0.95rem; color: var(--neon-yellow); }
-    .link-desc { font-size: 0.8rem; color: var(--muted); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fallback-frame { width: 100%; height: 100%; border: none; background: #fff; border-radius: 4px; }
 
     /* FOOTER */
     footer { position: relative; z-index: 1; text-align: center; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: var(--muted); font-size: 0.8rem; }
 
-    /* SCROLL REVEAL */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 600px) {
-      .about-img { float: none; width: 100%; height: 200px; margin: 0 0 1rem 0; }
-      .edu-seal { float: none; width: 100%; height: 160px; margin: 0 0 1rem 0; }
-      .edu-card-flex { flex-direction: column; }
-      .edu-card-flex .edu-seal-right { width: 100%; height: 160px; }
-      .gallery-img { width: 100%; }
-      .explore-map { height: 380px; }
-      nav { padding: 1rem; }         /* was blank */
-      .nav-links { gap: 0.75rem; }  /* was .-links */
+    @media (max-width: 760px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 0.75rem; overflow-x: auto; max-width: 60vw; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; }
+      section { padding-left: 1rem; padding-right: 1rem; }
+      .viewer-stage { padding: 0.75rem; height: 75vh; }
+      .hide-sm { display: none !important; }
     }
   </style>
 </head>
@@ -463,7 +273,7 @@
 
   <!-- NAV -->
   <nav>
-    <a href="#hero" class="nav-logo">
+    <a href="index.html#hero" class="nav-logo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
         <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
@@ -474,446 +284,389 @@
       Aedan Bingham
     </a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#exploratory">Exploratory</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#links">Links</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="papers.html" class="active">Papers</a></li>
+      <li><a href="index.html#links">Links</a></li>
       <li><a href="resume.html">Resume</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
-  <div class="hero" id="hero">
-    <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="11" width="18" height="10" rx="2"/>
-      <circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="11"/>
-      <circle cx="9" cy="16" r="1.5" fill="currentColor" stroke="none"/>
-      <circle cx="15" cy="16" r="1.5" fill="currentColor" stroke="none"/>
-      <line x1="7" y1="21" x2="7" y2="23"/><line x1="17" y1="21" x2="17" y2="23"/>
-    </svg>
-    <h1>I'm Aedan Bingham!</h1>
-    <p class="subtitle">Robotics Engineering & Economics student at WPI — building things that drive, fly, and predict!</p>
-    <div class="hero-btns">
-      <a href="#projects" class="btn btn-outline">See My Projects</a>
-      <a href="#links" class="btn btn-outline">Get In Touch</a>
-      <a href="Aedan_Bingham_Resume.pdf" download class="btn btn-outline">Download Resume</a>
-    </div>
-    <!-- Podcast Feature -->
-    <div class="hero-btns" style="margin-top:0.5rem;">
-      <a href=https://www.wpi.edu/listen/wpi-podcast/e26-money-behavior-and-personal-finance-alexander-smith-social-science-and-policy-studies-aedan target="_blank" class="btn"
-         style="background: var(--neon-yellow); color: #0d0d1a;
-                box-shadow: 0 0 20px rgba(255,230,0,0.4);
-                border: 2px solid rgba(13,13,26,0.3);
-                display:flex; flex-direction:column; align-items:center; gap:0.25rem;
-                padding: 0.75rem 1.75rem; line-height:1.4;"
-         onmouseover="this.style.boxShadow='0 0 35px rgba(255,230,0,0.7)'"
-         onmouseout="this.style.boxShadow='0 0 20px rgba(255,230,0,0.4)'">
-        <span>WPI Podcast Feature 🎙 Money Behavior and Personal Finance</span>
-        <span style="font-family:'Nunito',sans-serif; font-size:0.65rem; font-weight:600; opacity:0.75;">
-          Professor Alexander Smith · Aedan Bingham
-        </span>
-      </a>
-    </div>
-  </div>
+  <!-- HEADER -->
+  <header class="page-head">
+    <h1>// Papers</h1>
+    <p>Technical write-ups from my robotics work at WPI. Read them right here, or download the PDFs.</p>
+  </header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="section-title title-cyan">// About Me</h2>
-    <div class="about-card reveal">
-      <img class="about-img" src="1714798291673.jpg" alt="Person" />
-      <div class="about-text">
-        <p>Hey there! I'm a robotics enthusiast and finance wiz who loves building things that move, think, listen, and can model the past to predict the future.</p>
-        <p>When I'm not tinkering with motors and microcontrollers, you'll find me exploring new tech, dreaming up my next project, and scrubbing data for correlations.</p>
-        <p>I'm passionate about the intersection of hardware and software — as the world gets evermore complex there is a growing necessity for people who know both, and there's nothing quite like watching a machine you built come to life for the first time!</p>
-      </div>
-    </div>
-  </section>
+  <!-- PAPER CARDS -->
+  <section id="papers">
+    <div class="papers-grid">
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2 class="section-title title-green">// Education</h2>
-    <div class="edu-list">
-
-      <div class="edu-card reveal">
-        <div class="edu-card-body">
-          <svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/>
-          </svg>
-          <div>
-            <div class="edu-degree">B.S. in Robotics Engineering</div>
-            <div class="edu-school">Worcester Polytechnic Institute</div>
-            <div class="edu-school">2024 – 2027 · GPA: 3.93</div>
-            <div class="edu-year"><b>Relevant Coursework</b></div>
-            <div class="edu-year">Sensing and Perception · Mechanical Applications in Robotics · Statics · Linear Algebra · Probability · Advanced Calculus · ECE · Astrophysics</div>
-          </div>
+      <article class="paper-card c-purple reveal" id="swarm"
+               data-file="Swarm Paper.pdf"
+               data-download="Bingham_Information_Horizons_Swarm_Defense.pdf">
+        <div class="paper-course">RBE 511 · SWARM INTELLIGENCE</div>
+        <h2 class="paper-title">Information Horizons in Swarm Defense: A Multi-Agent Capture-the-Flag Study</h2>
+        <div class="paper-authors">Aedan Bingham, Theron Boozer, Kelson Kaiser</div>
+        <div class="paper-meta">Dec 2026 · 5 pages</div>
+        <p class="paper-abstract">How much should defenders talk to each other? In a capture-the-flag simulation where only defenders communicate, we vary K, the number of neighbors each defender listens to. Fewer links won more often: with a large K, a single attacker could spoof the whole defense.</p>
+        <div class="paper-tags">
+          <span class="tag">Swarm robotics</span><span class="tag">Multi-agent sim</span><span class="tag">Topological comms</span><span class="tag">Game theory</span>
         </div>
-      </div>
-
-      <div class="edu-card reveal">
-        <div class="edu-card-body">
-          <svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-          </svg>
-          <div>
-            <div class="edu-degree">B.S. in Economic Sciences</div>
-            <div class="edu-school">Worcester Polytechnic Institute</div>
-            <div class="edu-school">2024 – 2026 · GPA: 4.00</div>
-            <div class="edu-year"><b>Relevant Coursework</b></div>
-            <div class="edu-year">Econometrics · Statistics · International Trade · Game Theory · System Dynamics Modeling</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="edu-card reveal edu-card-flex">
-        <div class="edu-card-body">
-          <svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
-          </svg>
-          <div>
-            <div class="edu-degree">Certifications & Awards</div>
-            <div class="edu-school">Dean's List</div>
-            <div class="edu-year">A/B terms 2024, C/D terms 2025, A/B terms 2025, C/D terms 2026 · WPI</div>
-            <div class="edu-school">Charles O. Thompson Scholar</div>
-            <div class="edu-year">2025 · WPI</div>
-            <div class="edu-school">Golden Flame Finalist (top 1% of graduates)</div>
-            <div class="edu-year">2024 · CMR HS</div>
-            <div class="edu-school">Promoting Excellence in Education Scholar</div>
-            <div class="edu-year">2024 · CMR HS</div>
-          </div>
-        </div>
-        <img class="edu-seal-right" src="newwpiseal.png" alt="WPI Seal" />
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <h2 class="section-title title-pink">// Robotics Projects</h2>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <img src="good Romi.jpg" alt="Package Transport Romi robot with scissor lift and gripper" style="width:100%; height:300px; object-fit:cover; object-position:center top; border-radius:8px; margin-bottom:1rem;" />
-        <div class="project-title">Package Transport Romi</div>
-        <p class="project-desc">A Romi chassis with 1 mm precision and homemade 3-DOF manipulator.
-          Mechanically, a scissor lift is used for z-axis control, a rack and pinion for the y-axis, and gripper in the x-axis.
-          The software is integrated with forward and inverse kinematics.
-          On the ECE side, a breadboard setup with a buck converter powering three servos.</p>
-        <div class="project-tags">
-          <span class="tag">Pololu</span><span class="tag">C++</span><span class="tag">Inverse kinematics</span><span class="tag">Servo control</span><span class="tag">CAD</span>
-        </div>
-        <video class="project-video" autoplay muted playsinline loop>
-          <source src="compressed.mp4" type="video/quicktime" />
-          <source src="compressed.mp4" type="video/mp4" />
-          Your browser does not support this video format.
-        </video>
-      </div>
-
-      <div class="project-card reveal">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
-          <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
-          <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
-          <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
-          <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
-        </svg>
-        <div class="project-title">Sensor Platform Romi</div>
-        <p class="project-desc">Various sensing and perception systems deployed on a Romi chassis.
-        Autonomous gridspace navigation, line following, dead reckoning, AprilTag following, and teleoperation control.
-        Multiple types of sensors implemented and fused.</p>
-        <p class="project-desc">For example, distance travelled readings based off encoder counts
-        and ultrasonic readings to improve destination accuracy on low-friction surfaces. As well, driving to points in space 
-        and location an AprilTag on a bin, then picking up and weighing that bin to within 0.5g (\omega = 0.055 g), and lastly
-        driving to another set location to drop the bin off.</p>
-        <a href="https://github.com/WPI-RBE-2002-D26/robot-aedan-b" target="_blank" 
-           style="display:inline-flex; align-items:center; gap:0.4rem; color: var(--neon-pink); 
-                  text-decoration:none; font-weight:700; font-size:0.85rem;
-                  border: 1px solid rgba(255,45,120,0.4); border-radius:20px; 
-                  padding:0.3rem 0.75rem; transition: box-shadow 0.2s;
-                  margin-bottom:0.75rem;"
-           onmouseover="this.style.boxShadow='0 0 12px rgba(255,45,120,0.5)'"
-           onmouseout="this.style.boxShadow='none'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
-          Git Repository
-        </a>
-        <div class="project-tags">
-          <span class="tag">Ultrasonic</span><span class="tag">Camera detection</span><span class="tag">Gridspace navigation</span><span class="tag">Control functions</span><span class="tag">IR</span><span class="tag">IMU/GYRO</span><span class="tag">Load cell</span><span class="tag">Amplifiers</span>
-        </div>
-        <video class="project-video" autoplay muted playsinline loop>
-          <source src="Romi_Conga_Line.mov" type="video/quicktime" />
-          <source src="Romi_Conga_Line.mov" type="video/mp4" />
-          Your browser does not support this video format.
-        </video>
-      </div>
-
-      <div class="project-card reveal">
-        <img src="cbf.png" alt="CBF Theory Advantages" style="width:100%; height:355px; object-fit:cover; object-position:center top; border-radius:8px; margin-bottom:1rem;" />
-        <div class="project-title">Control Barrier Functions</div>
-        <p class="project-desc">Control Barrier Functions essentially serve to enforce safety properties while optimizing computations in the face of constraints utilizing quadratic programing.
-          On the other hand, Model Predictive Control minimizes a cost function for a system, satisfying present constraints while taking a finite horizon into account.
-          Yet, this approach has considerable trouble when complexity increases.
-          This is why CBFs are best used as a substitute or compliment to MPC.</p>
-        <div class="project-tags">
-          <span class="tag">Modeling</span><span class="tag">Mathematical Algorithms</span><span class="tag">Safety Theory</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPLORATORY PROJECTS -->
-  <section id="exploratory">
-    <h2 class="section-title title-explore">// Exploratory Projects</h2>
-    <div class="explore-grid">
-
-      <div class="explore-card reveal">
-        <div class="explore-title">Mapping the Gulag Archipelago</div>
-        <p class="explore-desc">An open-source, interactive map plotting 69 verified Soviet gulag camps, paired with companion pages on the history of the gulag system, Solzhenitsyn's <em>The Gulag Archipelago</em>, and the system's lessons and legacy.</p>
-        <div class="project-tags">
-          <span class="tag">Interactive Mapping</span><span class="tag">Historical Research</span><span class="tag">Open Database</span><span class="tag">Web Dev</span>
-        </div>
-
-        <div class="explore-map-wrap">
-          <iframe
-            class="explore-map"
-            src="https://aedan-b.github.io/MappingTheGulagArchipelago/index.html"
-            title="Mapping the Gulag Archipelago - interactive map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-        <div class="explore-links">
-          <a href="https://aedan-b.github.io/MappingTheGulagArchipelago/index.html" target="_blank" class="explore-link-btn">Open Full Map ↗</a>
-          <a href="https://aedan-b.github.io/MappingTheGulagArchipelago/history-of-the-gulag.html" target="_blank" class="explore-link-btn">History of the Gulag ↗</a>
-          <a href="https://aedan-b.github.io/MappingTheGulagArchipelago/solzhenitsyn-archipelago.html" target="_blank" class="explore-link-btn">Solzhenitsyn's Archipelago ↗</a>
-          <a href="https://aedan-b.github.io/MappingTheGulagArchipelago/lessons-and-legacy.html" target="_blank" class="explore-link-btn">Lessons and Legacy ↗</a>
-          <a href="https://github.com/aedan-b/MappingTheGulagArchipelago/tree/main" target="_blank" class="explore-link-btn">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:0.3rem;">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>Repository
+        <div class="paper-actions">
+          <button class="pbtn pbtn-solid" data-read>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            Read here
+          </button>
+          <a class="pbtn pbtn-ghost" data-dl>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
           </a>
         </div>
-      </div>
+        <div class="paper-extra">
+          <a href="https://github.com/aedan-b/swarm_capture_the_flag" target="_blank" rel="noopener">Simulation code ↗</a>
+        </div>
+      </article>
+
+      <article class="paper-card c-pink reveal" id="rbe3001"
+               data-file="3001 Paper_compressed.pdf"
+               data-download="Bingham_Robotic_Arm_Manipulator_Sorting_Control.pdf">
+        <div class="paper-course">RBE 3001 · UNIFIED ROBOTICS III</div>
+        <h2 class="paper-title">Robotic Arm Manipulator Sorting Control</h2>
+        <div class="paper-authors">Aedan Bingham, Gennaro Del Vecchio, Ritvik Garg</div>
+        <div class="paper-meta">Fall 2026 · 6 pages</div>
+        <p class="paper-abstract">A 4-DOF OMX arm with an overhead camera that finds, picks up and sorts colored balls. It combines forward and inverse kinematics, cubic and quintic trajectories, velocity kinematics and computer vision. It sorted 40 of 40 balls placed all at once and 37 of 40 placed while it worked.</p>
+        <div class="paper-tags">
+          <span class="tag">Kinematics</span><span class="tag">Jacobians</span><span class="tag">Trajectory planning</span><span class="tag">Computer vision</span>
+        </div>
+        <div class="paper-actions">
+          <button class="pbtn pbtn-solid" data-read>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            Read here
+          </button>
+          <a class="pbtn pbtn-ghost" data-dl>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+        <div class="paper-extra">
+          <a href="https://www.youtube.com/watch?v=SNshr1tsXZ0" target="_blank" rel="noopener">Demo video ↗</a>
+        </div>
+      </article>
+
+      <article class="paper-card c-green reveal" id="rbe3002"
+               data-file="3002 Paper.pdf"
+               data-download="Bingham_TurtleBot3_Exploration_Mapping_Localization.pdf">
+        <div class="paper-course">RBE 3002 · UNIFIED ROBOTICS IV</div>
+        <h2 class="paper-title">Autonomous Exploration, Mapping, and Localization using TurtleBot3 with ROS 2</h2>
+        <div class="paper-authors">Aedan Bingham, Gennaro Del Vecchio, Ege Ozdemir</div>
+        <div class="paper-meta">Fall 2026 · 6 pages</div>
+        <p class="paper-abstract">Navigating with only on-board sensors. The TurtleBot explores to frontiers while building a SLAM map, plans paths with A*, then localizes itself from LiDAR with an improved AMCL so it can drive to any point on the map it made.</p>
+        <div class="paper-tags">
+          <span class="tag">ROS 2</span><span class="tag">SLAM</span><span class="tag">A*</span><span class="tag">AMCL</span><span class="tag">LiDAR</span>
+        </div>
+        <div class="paper-actions">
+          <button class="pbtn pbtn-solid" data-read>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            Read here
+          </button>
+          <a class="pbtn pbtn-ghost" data-dl>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </article>
 
     </div>
   </section>
 
-  
-  <!-- Research -->
-  <section id="research">
-    <h2 class="section-title title-orange">// Research</h2>
-    <div class="reu-list">
+  <!-- VIEWER -->
+  <section id="reader">
+    <h2 class="section-title title-cyan">// Reader</h2>
 
-       <div class="reu-card reveal">
-        <svg class="reu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-        </svg>
-        <div>
-          <div class="reu-title">Perception and Autonomous Robotics (PeAR) Lab</div>
-          <div class="reu-year">2026 – present · WPI</div>
-          <div class="reu-description"><b>Application of electromechanical systems in flight. More coming soon.</b></div>
+    <div class="viewer" id="viewer">
+      <div class="viewer-bar">
+        <div class="viewer-name" id="viewerName">Select a paper<small id="viewerSub">&nbsp;</small></div>
+        <div class="viewer-controls">
+          <button class="vbtn" id="prevBtn" title="Previous page" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="page-count" id="pageCount">– / –</span>
+          <button class="vbtn" id="nextBtn" title="Next page" aria-label="Next page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <span class="vsep hide-sm"></span>
+          <button class="vbtn" id="zoomOut" title="Zoom out" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span class="zoom-level" id="zoomLevel">Fit</span>
+          <button class="vbtn" id="zoomIn" title="Zoom in" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="vbtn hide-sm" id="fitBtn" title="Fit to width">Fit</button>
+          <span class="vsep"></span>
+          <a class="vbtn" id="viewerDl" title="Download PDF" aria-label="Download PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <a class="vbtn" id="viewerOpen" target="_blank" rel="noopener" title="Open in new tab" aria-label="Open in new tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button class="vbtn hide-sm" id="fsBtn" title="Full screen" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
         </div>
       </div>
-      
-      <div class="reu-card reveal">
-        <svg class="reu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-1.98-3 2.5 2.5 0 0 1-1.32-4.24 3 3 0 0 1 .34-5.58 2.5 2.5 0 0 1 1.96-3.18A2.5 2.5 0 0 1 9.5 2"/>
-          <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 1.98-3 2.5 2.5 0 0 0 1.32-4.24 3 3 0 0 0-.34-5.58 2.5 2.5 0 0 0-1.96-3.18A2.5 2.5 0 0 0 14.5 2"/>
-        </svg>
-        <div>
-          <div class="reu-title">Behavioral Economics</div>
-          <div class="reu-year">2024 – present · WPI</div>
-          <div class="reu-description"><b>This research explores the financial and economic literacy of college students, identifying critical gaps in their understanding of essential financial tools and long-term wealth-building strategies.
-            Through rigorous analysis, dominant themes and psychological biases emerged.</b></div>
-          <div class="reu-year">
-            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5245648" target="_blank" style="color: var(--neon-orange); text-decoration: none; border-bottom: 1px solid rgba(255,95,31,0.4);">Paper (What WPI Students Know about Personal Finance)</a>
-            · 
-            <a href="https://www.linkedin.com/in/aedan-bingham/overlay/projects/1243028691/multiple-media-viewer/?profileId=ACoAAEScXHEBqVGDIJZSmlo1QmddQhmLH-n79CA&treasuryMediaId=1747149371433" target="_blank" style="color: var(--neon-orange); text-decoration: none; border-bottom: 1px solid rgba(255,95,31,0.4);">Poster</a>
-          </div>
-        </div>
+      <div class="viewer-stage" id="stage">
+        <div class="pages" id="pages"></div>
+        <div class="viewer-msg" id="viewerMsg"><div class="spinner"></div>Loading…</div>
       </div>
-
-      <div class="reu-card reveal">
-        <svg class="reu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-        <div>
-          <div class="reu-title">Political Polarization in America</div>
-          <div class="reu-year">2024 – present · Independent</div>
-          <div class="reu-description"><b>I investigate what political polarization is, its effects, and solutions to combat the ever-pressing issue.</b></div>
-          <div class="reu-year">
-            <a href="https://www.youtube.com/watch?v=4ABGFfDxaYg" target="_blank" style="color: var(--neon-orange); text-decoration: none; border-bottom: 1px solid rgba(255,95,31,0.4);">Presentation-GFPL 2024</a>
-            · 
-            <a href="https://1drv.ms/p/c/4b2b2d1ad6a78ba7/IQCnKYmexR6DQpipd2bhBDGHAZEgQLreYnMjhRcyBuv-Ehw?e=GmUawH" target="_blank" style="color: var(--neon-orange); text-decoration: none; border-bottom: 1px solid rgba(255,95,31,0.4);">Slides (Political Polarization: Remedies and Generational Effects)</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="reu-card reveal">
-        <svg class="reu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-          <polyline points="17 6 23 6 23 12"/>
-        </svg>
-        <div>
-          <div class="reu-title">Modern Market Theory</div>
-          <div class="reu-year">2023 – 2024 · CMR HS</div>
-          <div class="reu-description"><b>We researched the health, defining qualities, and unseen influences on the worlds' markets. In Chicago, Billings, and Great Falls we presented our findings and competed at the national level for Business Professionals of America.</b></div>
-          <div class="reu-year">
-            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4833829" target="_blank" style="color: var(--neon-orange); text-decoration: none; border-bottom: 1px solid rgba(255,95,31,0.4);">Paper (The 21st Century's Ubiquitous Market Transition)</a>
-          </div>
-        </div>
-      </div>
-      
     </div>
   </section>
 
-  
-   <!-- PHOTO GALLERY -->
-  <section id="gallery">
-    <h2 class="section-title title-pink">// Gallery</h2>
-
-    <div class="gallery-carousel reveal">
-      <button class="gallery-btn" onclick="slideGallery(-1)">&#8249;</button>
-
-      <div class="gallery-track-wrapper">
-        <div class="gallery-track" id="galleryTrack">
-          <img src="Romi_Line_1.jpg"      alt="Romi Line 1"              class="gallery-img" />
-          <img src="electronics.jpg"      alt="Electronics Romi Robot"   class="gallery-img" />
-          <img src="compact.jpg"          alt="Compact Romi Robot"       class="gallery-img" />
-          <img src="Romi_Weighing.jpg"    alt="Romi Weighing"            class="gallery-img" />
-          <img src="fea1.png"             alt="FEA"                      class="gallery-img" />
-          <img src="Romi_Line_2.jpg"      alt="Romi Line 2"              class="gallery-img" />
-          <img src="no gripper.jpg"       alt="No Gripper Romi Robot"    class="gallery-img" />
-          <img src="sl4.jpg"              alt="Romi Robot 4"             class="gallery-img" />
-        </div>
-      </div>
-
-      <button class="gallery-btn" onclick="slideGallery(1)">&#8250;</button>
-    </div>
-
-    <div class="gallery-dots" id="galleryDots"></div>
-  </section>
-
-  
-  <!-- LINKS -->
-  <section id="links">
-    <h2 class="section-title title-yellow">// Find Me Online</h2>
-    <div class="links-grid">
-
-      <a href="https://github.com/aedan-b" target="_blank" class="link-card reveal">
-        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-        </svg>
-        <span class="link-name">GitHub</span>
-        <span class="link-desc">This project and others</span>
-      </a>
-
-      <a href="https://www.myminifactory.com/users/Big%20Sky%20Robotics?show=store" target="_blank" class="link-card reveal">
-        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-          <line x1="12" y1="22.08" x2="12" y2="12"/>
-        </svg>
-        <span class="link-name">MyMiniFactory</span>
-        <span class="link-desc">3D designs, parts, and stuff</span>
-      </a>
-
-      <a href="https://linkedin.com/in/aedan-bingham" target="_blank" class="link-card reveal">
-        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-          <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
-        </svg>
-        <span class="link-name">LinkedIn</span>
-        <span class="link-desc">Professional profile</span>
-      </a>
-
-      <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=6411968" target="_blank" class="link-card reveal">
-        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="16" y1="13" x2="8" y2="13"/>
-          <line x1="16" y1="17" x2="8" y2="17"/>
-          <polyline points="10 9 9 9 8 9"/>
-        </svg>
-        <span class="link-name">SSRN</span>
-        <span class="link-desc">Research publications</span>
-      </a>
-
-      <a href="/cdn-cgi/l/email-protection#f0919594919e92999e9798919db0979d91999cde939f9d" class="link-card reveal">
-        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        <span class="link-name">Email Me</span>
-        <span class="link-desc">Let's collaborate!</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer>
     Built with <span style="color:var(--neon-pink);">♥</span> and lots of matrices — © 2026 — Aedan Bingham
   </footer>
 
+  <!-- PDF.js renders the papers the same way on every browser, including phones,
+       which often refuse to show PDFs inside a page. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
+    // ---------- Scroll reveal ----------
+    const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
           setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
+          revealObs.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-    // Gallery carousel
-    const track = document.getElementById('galleryTrack');
-    const imgs = track.querySelectorAll('.gallery-img');
-    const dotsContainer = document.getElementById('galleryDots');
-    const visibleCount = window.innerWidth <= 600 ? 1 : 4;
-    const totalSlides = Math.ceil(imgs.length / visibleCount);
-    let currentSlide = 0;
-    let autoTimer;
-
-    // Build dots
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      dot.onclick = () => goToSlide(i);
-      dotsContainer.appendChild(dot);
-    }
-
-    function goToSlide(index) {
-      currentSlide = (index + totalSlides) % totalSlides;
-      const imgWidth = imgs[0].offsetWidth + 16; // 16px = gap
-      track.style.transform = `translateX(-${currentSlide * visibleCount * imgWidth}px)`;
-      document.querySelectorAll('.gallery-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === currentSlide);
+    // ---------- Paper cards ----------
+    const cards = [...document.querySelectorAll('.paper-card')];
+    cards.forEach(card => {
+      const url = encodeURI(card.dataset.file);
+      const dl = card.querySelector('[data-dl]');
+      dl.href = url;
+      dl.setAttribute('download', card.dataset.download);
+      card.querySelector('[data-read]').addEventListener('click', () => {
+        selectPaper(card.id, true);
       });
-      resetTimer();
+    });
+
+    // ---------- Viewer ----------
+    const stage = document.getElementById('stage');
+    const pagesEl = document.getElementById('pages');
+    const msgEl = document.getElementById('viewerMsg');
+    const nameEl = document.getElementById('viewerName');
+    const pageCountEl = document.getElementById('pageCount');
+    const zoomLevelEl = document.getElementById('zoomLevel');
+    const dlBtn = document.getElementById('viewerDl');
+    const openBtn = document.getElementById('viewerOpen');
+
+    const hasPdfJs = typeof window.pdfjsLib !== 'undefined';
+    if (hasPdfJs) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    function slideGallery(dir) { goToSlide(currentSlide + dir); }
+    const docCache = {};
+    let state = { id: null, doc: null, zoom: null, slots: [], token: 0 };
+    let pageObserver = null;
 
-    function resetTimer() {
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => slideGallery(1), 4000);
+    function showMsg(html) { msgEl.innerHTML = html; msgEl.style.display = 'flex'; }
+    function hideMsg() { msgEl.style.display = 'none'; }
+
+    function fitWidth() {
+      const pad = parseFloat(getComputedStyle(stage).paddingLeft) * 2;
+      return Math.min(stage.clientWidth - pad, 900);
     }
 
-    resetTimer();
+    async function selectPaper(id, scroll) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      cards.forEach(c => c.classList.toggle('selected', c === card));
+      if (scroll) document.getElementById('reader').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scroll && history.replaceState) history.replaceState(null, '', '#' + id);
+      if (state.id === id) return;
+
+      const url = encodeURI(card.dataset.file);
+      const title = card.querySelector('.paper-title').textContent;
+      const sub = card.querySelector('.paper-course').textContent;
+      nameEl.innerHTML = '';
+      nameEl.append(title);
+      const small = document.createElement('small');
+      small.textContent = sub;
+      nameEl.append(small);
+      dlBtn.href = url;
+      dlBtn.setAttribute('download', card.dataset.download);
+      openBtn.href = url;
+
+      state = { id, doc: null, zoom: null, slots: [], token: state.token + 1 };
+      const token = state.token;
+      pagesEl.innerHTML = '';
+      pageCountEl.textContent = '– / –';
+      stage.scrollTop = 0;
+
+      if (!hasPdfJs) return fallback(url);
+
+      showMsg('<div class="spinner"></div>Loading paper…');
+      try {
+        if (!docCache[id]) docCache[id] = pdfjsLib.getDocument(url).promise;
+        const doc = await docCache[id];
+        if (token !== state.token) return;
+        state.doc = doc;
+        await layout();
+        hideMsg();
+      } catch (err) {
+        console.error(err);
+        delete docCache[id];
+        if (token === state.token) fallback(url);
+      }
+    }
+
+    // If PDF.js can't load (blocked CDN, old browser), use the browser's own viewer.
+    function fallback(url) {
+      pagesEl.innerHTML = '';
+      pageCountEl.textContent = '';
+      const frame = document.createElement('iframe');
+      frame.className = 'fallback-frame';
+      frame.src = url;
+      frame.title = 'PDF viewer';
+      pagesEl.style.height = '100%';
+      pagesEl.appendChild(frame);
+      hideMsg();
+    }
+
+    async function layout() {
+      const doc = state.doc;
+      if (!doc) return;
+      const token = state.token;
+      const targetW = fitWidth() * (state.zoom || 1);
+      zoomLevelEl.textContent = state.zoom ? Math.round(state.zoom * 100) + '%' : 'Fit';
+
+      // Remember where the reader is, to keep the same page in view after zooming.
+      const keepPage = currentPage();
+
+      if (pageObserver) pageObserver.disconnect();
+      pagesEl.innerHTML = '';
+      pagesEl.style.height = '';
+      state.slots = [];
+
+      const first = await doc.getPage(1);
+      if (token !== state.token) return;
+      const base = first.getViewport({ scale: 1 });
+
+      for (let n = 1; n <= doc.numPages; n++) {
+        const slot = document.createElement('div');
+        slot.className = 'page-slot';
+        slot.dataset.page = n;
+        // Assume every page has page 1's size until it is rendered.
+        slot.style.width = targetW + 'px';
+        slot.style.height = (targetW * base.height / base.width) + 'px';
+        const label = document.createElement('span');
+        label.className = 'pnum';
+        label.textContent = n;
+        slot.appendChild(label);
+        pagesEl.appendChild(slot);
+        state.slots.push({ el: slot, rendered: false, width: targetW });
+      }
+
+      pageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) renderPage(+e.target.dataset.page, token);
+        });
+      }, { root: stage, rootMargin: '600px 0px' });
+      state.slots.forEach(s => pageObserver.observe(s.el));
+
+      if (keepPage > 1 && state.slots[keepPage - 1]) {
+        stage.scrollTop = state.slots[keepPage - 1].el.offsetTop - 16;
+      }
+      updateCount();
+    }
+
+    async function renderPage(n, token) {
+      const s = state.slots[n - 1];
+      if (!s || s.rendered || token !== state.token) return;
+      s.rendered = true;
+      const page = await state.doc.getPage(n);
+      if (token !== state.token) return;
+      const vp1 = page.getViewport({ scale: 1 });
+      const scale = s.width / vp1.width;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const vp = page.getViewport({ scale: scale * dpr });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      s.el.style.height = (vp.height / dpr) + 'px';
+      s.el.prepend(canvas);
+      try {
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      } catch (err) { console.error(err); }
+    }
+
+    function currentPage() {
+      if (!state.slots.length) return 1;
+      const mid = stage.scrollTop + stage.clientHeight / 3;
+      let p = 1;
+      state.slots.forEach((s, i) => { if (s.el.offsetTop <= mid) p = i + 1; });
+      return p;
+    }
+
+    function updateCount() {
+      if (!state.doc) return;
+      const p = currentPage();
+      pageCountEl.textContent = p + ' / ' + state.doc.numPages;
+      document.getElementById('prevBtn').disabled = p <= 1;
+      document.getElementById('nextBtn').disabled = p >= state.doc.numPages;
+    }
+
+    function goTo(n) {
+      const s = state.slots[n - 1];
+      if (s) stage.scrollTo({ top: s.el.offsetTop - 16, behavior: 'smooth' });
+    }
+
+    stage.addEventListener('scroll', () => requestAnimationFrame(updateCount), { passive: true });
+    document.getElementById('prevBtn').onclick = () => goTo(currentPage() - 1);
+    document.getElementById('nextBtn').onclick = () => goTo(currentPage() + 1);
+
+    const ZOOMS = [0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+    function stepZoom(dir) {
+      if (!state.doc) return;
+      const z = state.zoom || 1;
+      const next = dir > 0 ? ZOOMS.find(v => v > z + 0.001) : [...ZOOMS].reverse().find(v => v < z - 0.001);
+      if (!next) return;
+      state.zoom = next === 1 ? null : next;
+      layout();
+    }
+    document.getElementById('zoomIn').onclick = () => stepZoom(1);
+    document.getElementById('zoomOut').onclick = () => stepZoom(-1);
+    document.getElementById('fitBtn').onclick = () => { state.zoom = null; layout(); };
+
+    document.getElementById('fsBtn').onclick = () => {
+      const v = document.getElementById('viewer');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (v.requestFullscreen) v.requestFullscreen();
+    };
+    document.addEventListener('fullscreenchange', () => setTimeout(layout, 100));
+
+    let resizeTimer;
+    let lastW = stage.clientWidth;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (Math.abs(stage.clientWidth - lastW) > 20) { lastW = stage.clientWidth; layout(); }
+      }, 200);
+    });
+
+    // Open the paper named in the URL (papers.html#rbe3002), otherwise the first one.
+    const start = location.hash.slice(1);
+    selectPaper(cards.some(c => c.id === start) ? start : cards[0].id, false);
+    if (cards.some(c => c.id === start)) {
+      setTimeout(() => document.getElementById('reader').scrollIntoView({ block: 'start' }), 50);
+    }
   </script>
 </body>
 </html>
