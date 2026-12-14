@@ -288,6 +288,24 @@
       margin-top: 0.5rem;
     }
 
+    .project-img {
+      width: 100%; height: 300px; object-fit: cover; object-position: center;
+      border-radius: 8px; margin-bottom: 1rem; display: block;
+    }
+    .project-img.diagram { object-fit: contain; background: #0d0d1a; border: 1px solid rgba(255,45,120,0.15); height: auto; aspect-ratio: 1340 / 738; }
+    .project-video-stack { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
+    .project-video-stack .project-video { margin-top: 0; background: #000; }
+    .project-video.portrait { aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+    .img-caption { font-size: 0.75rem; color: var(--muted); margin: -0.6rem 0 1rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem; color: var(--neon-pink);
+      text-decoration: none; font-weight: 700; font-size: 0.85rem;
+      border: 1px solid rgba(255,45,120,0.4); border-radius: 20px;
+      padding: 0.3rem 0.75rem; transition: box-shadow 0.2s;
+    }
+    .project-link:hover { box-shadow: 0 0 12px rgba(255,45,120,0.5); }
+
     /* EXPLORATORY PROJECTS */
     .explore-grid { display: flex; flex-direction: column; gap: 1.5rem; }
 
@@ -653,6 +671,40 @@
       </div>
 
       <div class="project-card reveal">
+        <img class="project-img" src="arm.jpeg" alt="4-DOF OMX robotic arm over a checkerboard with colored balls and an overhead camera" loading="lazy" />
+        <div class="project-title">Robotic Arm Sorting</div>
+        <p class="project-desc">A 4-DOF OMX arm that finds, picks up, and sorts colored balls into bins, guided by an overhead camera looking down on a checkerboard workspace.
+          The software ties together forward and inverse kinematics, cubic and quintic trajectory generation, velocity kinematics (Jacobians), and color-based computer vision.</p>
+        <p class="project-desc">Over 10 trials of 4 balls each, it sorted 40 of 40 when all balls were placed at once, and 37 of 40 when balls were added while it was working.</p>
+        <div class="project-links">
+          <a href="papers.html#rbe3001" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
+          <a href="https://www.youtube.com/watch?v=SNshr1tsXZ0" target="_blank" rel="noopener" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Full demo</a>
+        </div>
+        <div class="project-tags">
+          <span class="tag">MATLAB</span><span class="tag">Inverse kinematics</span><span class="tag">Jacobians</span><span class="tag">Trajectory planning</span><span class="tag">Computer vision</span>
+        </div>
+        <div class="project-video-stack">
+          <video class="project-video" muted playsinline loop preload="none" data-lazy-src="arm01.mp4" aria-label="Arm sorting colored balls, run 1"></video>
+          <video class="project-video" muted playsinline loop preload="none" data-lazy-src="arm02.mp4" aria-label="Arm sorting colored balls, run 2"></video>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img diagram" src="frontiers.png" alt="Occupancy-grid maps showing detected frontiers in yellow and an A* path to the best frontier" loading="lazy" />
+        <p class="img-caption">Left: frontiers detected (yellow). Right: A* path (blue) to the highest-ranked frontier.</p>
+        <div class="project-title">Autonomous TurtleBot Navigation</div>
+        <p class="project-desc">A TurtleBot3 that explores an unknown maze on its own with ROS 2. It builds a map with SLAM while driving to the most promising frontier, plans each path with A*, and repeats until no frontiers are left.</p>
+        <p class="project-desc">Once the map is complete, it localizes itself from scratch on the saved map using LiDAR and an improved AMCL, so it can then be sent to any point on the map it made.</p>
+        <div class="project-links">
+          <a href="papers.html#rbe3002" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
+        </div>
+        <div class="project-tags">
+          <span class="tag">ROS 2</span><span class="tag">SLAM</span><span class="tag">Frontier exploration</span><span class="tag">A*</span><span class="tag">AMCL</span><span class="tag">LiDAR</span>
+        </div>
+        <video class="project-video portrait" muted playsinline loop preload="none" data-lazy-src="turts_web.mp4" aria-label="TurtleBot exploring a maze while the map builds on a laptop"></video>
+      </div>
+
+      <div class="project-card reveal">
         <img src="cbf.png" alt="CBF Theory Advantages" style="width:100%; height:355px; object-fit:cover; object-position:center top; border-radius:8px; margin-bottom:1rem;" />
         <div class="project-title">Control Barrier Functions</div>
         <p class="project-desc">Control Barrier Functions essentially serve to enforce safety properties while optimizing computations in the face of constraints utilizing quadratic programing.
@@ -795,6 +847,8 @@
           <img src="Romi_Line_2.jpg"      alt="Romi Line 2"              class="gallery-img" />
           <img src="no gripper.jpg"       alt="No Gripper Romi Robot"    class="gallery-img" />
           <img src="sl4.jpg"              alt="Romi Robot 4"             class="gallery-img" />
+          <img src="arm.jpeg"             alt="Robotic arm sorting setup" class="gallery-img" />
+          <img src="cam_mount.jpg"        alt="Camera mount assembly"    class="gallery-img" />
         </div>
       </div>
 
@@ -879,6 +933,22 @@
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
 
+    // Load project videos only when they scroll near the screen, and pause them when off screen
+    const lazyVideos = document.querySelectorAll('video[data-lazy-src]');
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const v = entry.target;
+        if (entry.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.lazySrc; v.load(); }
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else if (v.src) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+    lazyVideos.forEach(v => videoObserver.observe(v));
+
     // Gallery carousel
     const track = document.getElementById('galleryTrack');
     const imgs = track.querySelectorAll('.gallery-img');
@@ -900,7 +970,8 @@
     function goToSlide(index) {
       currentSlide = (index + totalSlides) % totalSlides;
       const imgWidth = imgs[0].offsetWidth + 16; // 16px = gap
-      track.style.transform = `translateX(-${currentSlide * visibleCount * imgWidth}px)`;
+      const maxShift = Math.max(0, imgs.length - visibleCount) * imgWidth;
+      track.style.transform = `translateX(-${Math.min(currentSlide * visibleCount * imgWidth, maxShift)}px)`;
       document.querySelectorAll('.gallery-dot').forEach((d, i) => {
         d.classList.toggle('active', i === currentSlide);
       });
