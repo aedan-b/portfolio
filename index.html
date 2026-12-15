@@ -17,7 +17,8 @@
       --neon-red: #ff3131;
       --neon-purple: #b967ff;
       --text: #e8e8ff;
-      --muted: #7a7aaa;
+      --muted: #9a9ac8;
+      --body: #b4b4dc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -259,52 +260,153 @@
     .edu-year   { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
 
     /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    #projects { max-width: 1120px; }
 
-    .project-card {
-      background: var(--card); border: 1px solid rgba(255,45,120,0.15); border-radius: 16px;
-      padding: 1.75rem; transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+    .project-jump {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: -1rem 0 3rem;
     }
-    .project-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+    .project-jump a {
+      color: var(--body); text-decoration: none; font-weight: 700; font-size: 0.82rem;
+      padding: 0.35rem 0.85rem; border-radius: 20px;
+      border: 1px solid rgba(255,45,120,0.3);
+      background: rgba(255,45,120,0.05);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
-    .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(255,45,120,0.2); }
-    .project-icon { width: 2.2rem; height: 2.2rem; margin-bottom: 1rem; color: var(--neon-pink); }
-    .project-title { font-weight: 800; font-size: 1.1rem; color: var(--neon-pink); margin-bottom: 0.5rem; }
-    .project-desc  { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
-    .project-tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .project-jump a:hover { color: var(--neon-pink); border-color: var(--neon-pink); background: rgba(255,45,120,0.1); }
+
+    .project-list { display: flex; flex-direction: column; gap: 4.5rem; }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.75rem;
+      align-items: start;
+      scroll-margin-top: 6rem;
+    }
+    .project.flip .media { order: 2; }
+
+    /* Media viewer: one screen per project, with thumbnails under it */
+    .media-stage {
+      position: relative;
+      aspect-ratio: 5 / 4;
+      background: #06060e;
+      border: 1px solid rgba(0,245,255,0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 0 0 4px rgba(26,26,53,0.9), 0 0 40px rgba(0,245,255,0.06);
+    }
+    .media-stage img,
+    .media-stage video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #06060e;
+    }
+    .media-stage img.diagram { padding: 1rem; }
+    .media-caption {
+      font-size: 0.8rem; color: var(--muted);
+      margin-top: 0.7rem; min-height: 1.2em; line-height: 1.5;
+    }
+
+    .media-thumbs {
+      display: flex; gap: 0.5rem; margin-top: 0.8rem;
+      overflow-x: auto; padding: 3px 3px 6px;
+      scrollbar-width: thin;
+    }
+    .media-thumbs[hidden] { display: none; }
+    .media-thumb {
+      position: relative; flex: 0 0 auto;
+      width: 76px; height: 57px;
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(122,122,170,0.3);
+      background: #06060e; cursor: pointer; padding: 0;
+      opacity: 0.6;
+      transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-thumb:hover { opacity: 1; }
+    .media-thumb[aria-pressed="true"] {
+      opacity: 1; border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0,245,255,0.35);
+    }
+    .media-thumb.is-video {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--neon-cyan); font-family: 'Nunito', sans-serif; font-size: 0.65rem; font-weight: 800;
+      background: linear-gradient(160deg, #15152c, #06060e);
+    }
+    .media-thumb.is-video svg { width: 20px; height: 20px; }
+    .media-thumb:focus-visible,
+    .project-link:focus-visible,
+    .project-jump a:focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: 2px; }
+
+    /* Project text */
+    .project-body { padding-top: 0.25rem; max-width: 34rem; }
+    .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .course-badge {
+      font-family: 'Press Start 2P', monospace; font-size: 0.5rem; line-height: 1;
+      color: var(--neon-pink); border: 1px solid rgba(255,45,120,0.45);
+      border-radius: 4px; padding: 0.45rem 0.55rem;
+    }
+    .project-term { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .project-name {
+      font-weight: 800; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.25;
+      color: var(--text); margin-bottom: 0.75rem;
+    }
+    .project-summary { font-size: 1.05rem; line-height: 1.65; color: var(--body); margin-bottom: 1.4rem; }
+
+    .project-h {
+      font-size: 0.85rem; font-weight: 800; color: var(--neon-pink);
+      margin-bottom: 0.55rem;
+    }
+    .project-points { list-style: none; margin-bottom: 1.4rem; }
+    .project-points li {
+      position: relative; padding-left: 1.2rem; margin-bottom: 0.5rem;
+      font-size: 0.93rem; line-height: 1.6; color: var(--body);
+    }
+    .project-points li::before {
+      content: ''; position: absolute; left: 0.1rem; top: 0.62em;
+      width: 6px; height: 6px; border-radius: 1px;
+      background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink);
+    }
+
+    .project-results {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .result {
+      background: var(--card); border: 1px solid rgba(57,255,20,0.2); border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+    .result strong {
+      display: block; font-size: 1.15rem; font-weight: 800; color: var(--neon-green);
+      margin-bottom: 0.15rem; font-variant-numeric: tabular-nums;
+    }
+    .result span { font-size: 0.8rem; line-height: 1.45; color: var(--body); }
+
+    .project-tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
     .tag {
       background: rgba(255,45,120,0.1); border: 1px solid rgba(255,45,120,0.3);
       color: var(--neon-pink); font-size: 0.7rem; font-weight: 700;
       padding: 0.2rem 0.6rem; border-radius: 20px;
     }
-
-    .project-video {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-      box-shadow: 0 0 20px rgba(255,45,120,0.2);
-      margin-top: 0.5rem;
-    }
-
-    .project-img {
-      width: 100%; height: 300px; object-fit: cover; object-position: center;
-      border-radius: 8px; margin-bottom: 1rem; display: block;
-    }
-    .project-img.diagram { object-fit: contain; background: #0d0d1a; border: 1px solid rgba(255,45,120,0.15); height: auto; aspect-ratio: 1340 / 738; }
-    .project-video-stack { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
-    .project-video-stack .project-video { margin-top: 0; background: #000; }
-    .project-video.portrait { aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
-    .img-caption { font-size: 0.75rem; color: var(--muted); margin: -0.6rem 0 1rem; }
-    .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .project-link {
-      display: inline-flex; align-items: center; gap: 0.4rem; color: var(--neon-pink);
-      text-decoration: none; font-weight: 700; font-size: 0.85rem;
-      border: 1px solid rgba(255,45,120,0.4); border-radius: 20px;
-      padding: 0.3rem 0.75rem; transition: box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      color: var(--neon-cyan); text-decoration: none; font-weight: 800; font-size: 0.85rem;
+      border: 1px solid rgba(0,245,255,0.45); border-radius: 8px;
+      padding: 0.5rem 0.95rem; transition: background 0.2s, box-shadow 0.2s;
     }
-    .project-link:hover { box-shadow: 0 0 12px rgba(255,45,120,0.5); }
+    .project-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .project-link:hover { background: rgba(0,245,255,0.08); box-shadow: 0 0 14px rgba(0,245,255,0.35); }
+
+    @media (max-width: 860px) {
+      .project { grid-template-columns: 1fr; gap: 1.5rem; }
+      .project.flip .media { order: 0; }
+      .project-body { max-width: none; }
+      .project-list { gap: 3.5rem; }
+    }
 
     /* EXPLORATORY PROJECTS */
     .explore-grid { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -472,8 +574,11 @@
       .edu-card-flex .edu-seal-right { width: 100%; height: 160px; }
       .gallery-img { width: 100%; }
       .explore-map { height: 380px; }
-      nav { padding: 1rem; }         /* was blank */
-      .nav-links { gap: 0.75rem; }  /* was .-links */
+      nav { padding: 1rem; gap: 1rem; }
+      .nav-links { gap: 0.9rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; }
+      .nav-logo { flex-shrink: 0; }
     }
   </style>
 </head>
@@ -612,109 +717,166 @@
   <!-- PROJECTS -->
   <section id="projects">
     <h2 class="section-title title-pink">// Robotics Projects</h2>
-    <div class="projects-grid">
+    <div class="project-jump" role="navigation" aria-label="Jump to a project">
+      <a href="#turtlebot">TurtleBot navigation</a>
+      <a href="#arm-sorting">Robotic arm sorting</a>
+      <a href="#sensor-romi">Sensor platform Romi</a>
+      <a href="#package-romi">Package transport Romi</a>
+      <a href="#cbf">Control barrier functions</a>
+    </div>
+    <div class="project-list">
 
-      <div class="project-card reveal">
-        <img src="good Romi.jpg" alt="Package Transport Romi robot with scissor lift and gripper" style="width:100%; height:300px; object-fit:cover; object-position:center top; border-radius:8px; margin-bottom:1rem;" />
-        <div class="project-title">Package Transport Romi</div>
-        <p class="project-desc">A Romi chassis with 1 mm precision and homemade 3-DOF manipulator.
-          Mechanically, a scissor lift is used for z-axis control, a rack and pinion for the y-axis, and gripper in the x-axis.
-          The software is integrated with forward and inverse kinematics.
-          On the ECE side, a breadboard setup with a buck converter powering three servos.</p>
-        <div class="project-tags">
-          <span class="tag">Pololu</span><span class="tag">C++</span><span class="tag">Inverse kinematics</span><span class="tag">Servo control</span><span class="tag">CAD</span>
+      <article class="project" id="turtlebot">
+        <div class="media">
+          <div class="media-stage" aria-live="polite"></div>
+          <p class="media-caption"></p>
+          <div class="media-thumbs">
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="turts.mp4" data-caption="Full run: exploring the maze while the map builds on the laptop" aria-pressed="true" aria-label="Play video: Full run: exploring the maze while the map builds on the laptop"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb" data-type="image" data-src="frontiers.png" data-caption="Left: detected frontiers in yellow. Right: the A* path (blue) to the best frontier." aria-pressed="false" aria-label="Show photo: Left: detected frontiers in yellow. Right: the A* path (blue) to the best frontier." data-fit="diagram"><img src="frontiers.png" alt="" loading="lazy" /></button>
+          </div>
         </div>
-        <video class="project-video" autoplay muted playsinline loop>
-          <source src="compressed.mp4" type="video/quicktime" />
-          <source src="compressed.mp4" type="video/mp4" />
-          Your browser does not support this video format.
-        </video>
-      </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="course-badge">RBE 3002</span>
+            <span class="project-term">Fall 2026</span>
+          </div>
+          <h3 class="project-name">Autonomous TurtleBot Navigation</h3>
+          <p class="project-summary">A TurtleBot3 that maps an unknown maze on its own, then finds where it is on that map and drives to any point it is sent.</p>
+          <h4 class="project-h">How it works</h4>
+          <ul class="project-points">
+            <li>Builds the map with SLAM while driving to the most promising unexplored edge of the map (a frontier).</li>
+            <li>Ranks frontiers by size against distance and plans every route with A*.</li>
+            <li>When no frontiers are left, it saves the map and localizes from scratch using LiDAR and an improved AMCL.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">ROS 2</span><span class="tag">SLAM</span><span class="tag">Frontier exploration</span><span class="tag">A*</span><span class="tag">AMCL</span><span class="tag">LiDAR</span></div>
+          <div class="project-links">
+            <a class="project-link" href="papers.html#rbe3002"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
-          <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
-          <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
-          <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
-          <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
-        </svg>
-        <div class="project-title">Sensor Platform Romi</div>
-        <p class="project-desc">Various sensing and perception systems deployed on a Romi chassis.
-        Autonomous gridspace navigation, line following, dead reckoning, AprilTag following, and teleoperation control.
-        Multiple types of sensors implemented and fused.</p>
-        <p class="project-desc">For example, distance travelled readings based off encoder counts
-        and ultrasonic readings to improve destination accuracy on low-friction surfaces. As well, driving to points in space 
-        and location an AprilTag on a bin, then picking up and weighing that bin to within 0.5g (\omega = 0.055 g), and lastly
-        driving to another set location to drop the bin off.</p>
-        <a href="https://github.com/WPI-RBE-2002-D26/robot-aedan-b" target="_blank" 
-           style="display:inline-flex; align-items:center; gap:0.4rem; color: var(--neon-pink); 
-                  text-decoration:none; font-weight:700; font-size:0.85rem;
-                  border: 1px solid rgba(255,45,120,0.4); border-radius:20px; 
-                  padding:0.3rem 0.75rem; transition: box-shadow 0.2s;
-                  margin-bottom:0.75rem;"
-           onmouseover="this.style.boxShadow='0 0 12px rgba(255,45,120,0.5)'"
-           onmouseout="this.style.boxShadow='none'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
-          Git Repository
-        </a>
-        <div class="project-tags">
-          <span class="tag">Ultrasonic</span><span class="tag">Camera detection</span><span class="tag">Gridspace navigation</span><span class="tag">Control functions</span><span class="tag">IR</span><span class="tag">IMU/GYRO</span><span class="tag">Load cell</span><span class="tag">Amplifiers</span>
+      <article class="project flip" id="arm-sorting">
+        <div class="media">
+          <div class="media-stage" aria-live="polite"></div>
+          <p class="media-caption"></p>
+          <div class="media-thumbs">
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="arm01_web.mp4" data-caption="Sorting run, balls placed all at once" aria-pressed="true" aria-label="Play video: Sorting run, balls placed all at once"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="arm02_web.mp4" data-caption="Sorting run, close up" aria-pressed="false" aria-label="Play video: Sorting run, close up"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb" data-type="image" data-src="arm.jpeg" data-caption="The arm, the checkerboard workspace and the overhead camera" aria-pressed="false" aria-label="Show photo: The arm, the checkerboard workspace and the overhead camera"><img src="arm.jpeg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="cam_mount.jpg" data-caption="Camera mount assembly" aria-pressed="false" aria-label="Show photo: Camera mount assembly"><img src="cam_mount.jpg" alt="" loading="lazy" /></button>
+          </div>
         </div>
-        <video class="project-video" autoplay muted playsinline loop>
-          <source src="Romi_Conga_Line.mov" type="video/quicktime" />
-          <source src="Romi_Conga_Line.mov" type="video/mp4" />
-          Your browser does not support this video format.
-        </video>
-      </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="course-badge">RBE 3001</span>
+            <span class="project-term">Fall 2026</span>
+          </div>
+          <h3 class="project-name">Robotic Arm Sorting</h3>
+          <p class="project-summary">A 4-DOF arm that spots colored balls with an overhead camera and sorts them into matching bins.</p>
+          <h4 class="project-h">How it works</h4>
+          <ul class="project-points">
+            <li>Forward and inverse kinematics turn camera positions into joint angles.</li>
+            <li>Cubic and quintic trajectories, plus velocity kinematics (Jacobians), keep the motion smooth.</li>
+            <li>Color-based computer vision finds each ball on a checkerboard used to calibrate the camera.</li>
+          </ul>
+          <h4 class="project-h">Results</h4>
+          <div class="project-results">
+            <div class="result"><strong>40 / 40</strong><span>balls sorted when all were placed at once</span></div>
+            <div class="result"><strong>37 / 40</strong><span>sorted when balls were added while the arm worked</span></div>
+          </div>
+          <div class="project-tags"><span class="tag">MATLAB</span><span class="tag">Inverse kinematics</span><span class="tag">Jacobians</span><span class="tag">Trajectory planning</span><span class="tag">Computer vision</span></div>
+          <div class="project-links">
+            <a class="project-link" href="papers.html#rbe3001"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
+            <a class="project-link" href="https://www.youtube.com/watch?v=SNshr1tsXZ0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Full demo</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
-        <img class="project-img" src="arm.jpeg" alt="4-DOF OMX robotic arm over a checkerboard with colored balls and an overhead camera" loading="lazy" />
-        <div class="project-title">Robotic Arm Sorting</div>
-        <p class="project-desc">A 4-DOF OMX arm that finds, picks up, and sorts colored balls into bins, guided by an overhead camera looking down on a checkerboard workspace.
-          The software ties together forward and inverse kinematics, cubic and quintic trajectory generation, velocity kinematics (Jacobians), and color-based computer vision.</p>
-        <p class="project-desc">Over 10 trials of 4 balls each, it sorted 40 of 40 when all balls were placed at once, and 37 of 40 when balls were added while it was working.</p>
-        <div class="project-links">
-          <a href="papers.html#rbe3001" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
-          <a href="https://www.youtube.com/watch?v=SNshr1tsXZ0" target="_blank" rel="noopener" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Full demo</a>
+      <article class="project" id="sensor-romi">
+        <div class="media">
+          <div class="media-stage" aria-live="polite"></div>
+          <p class="media-caption"></p>
+          <div class="media-thumbs">
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="Romi_Conga_Line.mov" data-caption="AprilTag following: a conga line of Romis" aria-pressed="true" aria-label="Play video: AprilTag following: a conga line of Romis"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb" data-type="image" data-src="Romi_Weighing.jpg" data-caption="Lifting and weighing a tagged bin" aria-pressed="false" aria-label="Show photo: Lifting and weighing a tagged bin"><img src="Romi_Weighing.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="Romi_Line_1.jpg" data-caption="Following the robot ahead by its AprilTag" aria-pressed="false" aria-label="Show photo: Following the robot ahead by its AprilTag"><img src="Romi_Line_1.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="Romi_Line_2.jpg" data-caption="The whole class lined up" aria-pressed="false" aria-label="Show photo: The whole class lined up"><img src="Romi_Line_2.jpg" alt="" loading="lazy" /></button>
+          </div>
         </div>
-        <div class="project-tags">
-          <span class="tag">MATLAB</span><span class="tag">Inverse kinematics</span><span class="tag">Jacobians</span><span class="tag">Trajectory planning</span><span class="tag">Computer vision</span>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="course-badge">RBE 2002</span>
+            <span class="project-term">Spring 2026</span>
+          </div>
+          <h3 class="project-name">Sensor Platform Romi</h3>
+          <p class="project-summary">A Romi robot packed with sensors that navigates a grid, finds a bin by its AprilTag, weighs it and delivers it.</p>
+          <h4 class="project-h">How it works</h4>
+          <ul class="project-points">
+            <li>Fuses wheel-encoder distance with ultrasonic readings to stay accurate on low-friction floors.</li>
+            <li>Combines line following, dead reckoning, gridspace navigation, AprilTag following and teleoperation.</li>
+            <li>A load cell and amplifier weigh each bin before the robot drives it to a drop-off point.</li>
+          </ul>
+          <h4 class="project-h">Results</h4>
+          <div class="project-results">
+            <div class="result"><strong>± 0.5 g</strong><span>weighing accuracy (σ = 0.055 g)</span></div>
+          </div>
+          <div class="project-tags"><span class="tag">Ultrasonic</span><span class="tag">Camera detection</span><span class="tag">IR</span><span class="tag">IMU / gyro</span><span class="tag">Load cell</span><span class="tag">Sensor fusion</span></div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/WPI-RBE-2002-D26/robot-aedan-b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code on GitHub</a>
+          </div>
         </div>
-        <div class="project-video-stack">
-          <video class="project-video" muted playsinline loop preload="none" data-lazy-src="arm01.mp4" aria-label="Arm sorting colored balls, run 1"></video>
-          <video class="project-video" muted playsinline loop preload="none" data-lazy-src="arm02.mp4" aria-label="Arm sorting colored balls, run 2"></video>
-        </div>
-      </div>
+      </article>
 
-      <div class="project-card reveal">
-        <img class="project-img diagram" src="frontiers.png" alt="Occupancy-grid maps showing detected frontiers in yellow and an A* path to the best frontier" loading="lazy" />
-        <p class="img-caption">Left: frontiers detected (yellow). Right: A* path (blue) to the highest-ranked frontier.</p>
-        <div class="project-title">Autonomous TurtleBot Navigation</div>
-        <p class="project-desc">A TurtleBot3 that explores an unknown maze on its own with ROS 2. It builds a map with SLAM while driving to the most promising frontier, plans each path with A*, and repeats until no frontiers are left.</p>
-        <p class="project-desc">Once the map is complete, it localizes itself from scratch on the saved map using LiDAR and an improved AMCL, so it can then be sent to any point on the map it made.</p>
-        <div class="project-links">
-          <a href="papers.html#rbe3002" class="project-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Read the paper</a>
+      <article class="project flip" id="package-romi">
+        <div class="media">
+          <div class="media-stage" aria-live="polite"></div>
+          <p class="media-caption"></p>
+          <div class="media-thumbs">
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="compressed.mp4" data-caption="Picking up and moving a package" aria-pressed="true" aria-label="Play video: Picking up and moving a package"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb is-video" data-type="video" data-src="scissor%20lift%20working.mov" data-caption="The scissor lift in action" aria-pressed="false" aria-label="Play video: The scissor lift in action"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>Video</button>
+            <button type="button" class="media-thumb" data-type="image" data-src="good%20Romi.jpg" data-caption="The finished robot" aria-pressed="false" aria-label="Show photo: The finished robot"><img src="good%20Romi.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="sl4.jpg" data-caption="Scissor lift assembly" aria-pressed="false" aria-label="Show photo: Scissor lift assembly"><img src="sl4.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="compact.jpg" data-caption="Lift folded down, gripper attached" aria-pressed="false" aria-label="Show photo: Lift folded down, gripper attached"><img src="compact.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="media-thumb" data-type="image" data-src="electronics.jpg" data-caption="Electronics and gripper from above" aria-pressed="false" aria-label="Show photo: Electronics and gripper from above"><img src="electronics.jpg" alt="" loading="lazy" /></button>
+          </div>
         </div>
-        <div class="project-tags">
-          <span class="tag">ROS 2</span><span class="tag">SLAM</span><span class="tag">Frontier exploration</span><span class="tag">A*</span><span class="tag">AMCL</span><span class="tag">LiDAR</span>
+        <div class="project-body">
+          <h3 class="project-name">Package Transport Romi</h3>
+          <p class="project-summary">A Romi robot with a homemade 3-DOF manipulator that picks up and moves packages to within 1 mm.</p>
+          <h4 class="project-h">How it works</h4>
+          <ul class="project-points">
+            <li>A scissor lift sets the height, a rack and pinion sets the reach, and a gripper grabs the package.</li>
+            <li>Forward and inverse kinematics coordinate the three axes.</li>
+            <li>A breadboard with a buck converter powers the three servos.</li>
+          </ul>
+          <h4 class="project-h">Results</h4>
+          <div class="project-results">
+            <div class="result"><strong>1 mm</strong><span>positioning precision</span></div>
+          </div>
+          <div class="project-tags"><span class="tag">Pololu</span><span class="tag">C++</span><span class="tag">Inverse kinematics</span><span class="tag">Servo control</span><span class="tag">CAD</span></div>
         </div>
-        <video class="project-video portrait" muted playsinline loop preload="none" data-lazy-src="turts.mp4" aria-label="TurtleBot exploring a maze while the map builds on a laptop"></video>
-      </div>
+      </article>
 
-      <div class="project-card reveal">
-        <img src="cbf.png" alt="CBF Theory Advantages" style="width:100%; height:355px; object-fit:cover; object-position:center top; border-radius:8px; margin-bottom:1rem;" />
-        <div class="project-title">Control Barrier Functions</div>
-        <p class="project-desc">Control Barrier Functions essentially serve to enforce safety properties while optimizing computations in the face of constraints utilizing quadratic programing.
-          On the other hand, Model Predictive Control minimizes a cost function for a system, satisfying present constraints while taking a finite horizon into account.
-          Yet, this approach has considerable trouble when complexity increases.
-          This is why CBFs are best used as a substitute or compliment to MPC.</p>
-        <div class="project-tags">
-          <span class="tag">Modeling</span><span class="tag">Mathematical Algorithms</span><span class="tag">Safety Theory</span>
+      <article class="project" id="cbf">
+        <div class="media">
+          <div class="media-stage" aria-live="polite"></div>
+          <p class="media-caption"></p>
+          <div class="media-thumbs" hidden>
+            <button type="button" class="media-thumb" data-type="image" data-src="cbf.png" data-caption="CBF with QP compared with fixed-circle MPC with QP" aria-pressed="true" aria-label="Show photo: CBF with QP compared with fixed-circle MPC with QP" data-fit="diagram"><img src="cbf.png" alt="" loading="lazy" /></button>
+          </div>
         </div>
-      </div>
+        <div class="project-body">
+          <h3 class="project-name">Control Barrier Functions</h3>
+          <p class="project-summary">A study of control barrier functions (CBFs), a way to keep a robot inside safe limits while it optimizes its motion.</p>
+          <h4 class="project-h">How it works</h4>
+          <ul class="project-points">
+            <li>CBFs enforce safety constraints through a quadratic program that is fast to solve.</li>
+            <li>Model predictive control (MPC) optimizes over a finite horizon, which gets expensive as systems grow more complex.</li>
+            <li>That makes CBFs a strong substitute for MPC, or a complement to it.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">Modeling</span><span class="tag">Optimization</span><span class="tag">Safety theory</span></div>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -933,21 +1095,64 @@
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
 
-    // Load project videos only when they scroll near the screen, and pause them when off screen
-    const lazyVideos = document.querySelectorAll('video[data-lazy-src]');
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const v = entry.target;
-        if (entry.isIntersecting) {
-          if (!v.src) { v.src = v.dataset.lazySrc; v.load(); }
-          const p = v.play();
-          if (p && p.catch) p.catch(() => {});
-        } else if (v.src) {
-          v.pause();
+    // Project media viewers: one screen per project, switched by the thumbnails.
+    // Videos load only when their project is on screen, and pause when it scrolls away.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const viewers = [...document.querySelectorAll('.project .media')].map(media => {
+      const stage = media.querySelector('.media-stage');
+      const caption = media.querySelector('.media-caption');
+      const thumbs = [...media.querySelectorAll('.media-thumb')];
+      const v = { media, stage, caption, thumbs, visible: false, current: null };
+
+      v.show = (thumb, byUser) => {
+        thumbs.forEach(t => t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'));
+        v.current = thumb;
+        stage.innerHTML = '';
+        caption.textContent = thumb.dataset.caption || '';
+        if (thumb.dataset.type === 'video') {
+          const vid = document.createElement('video');
+          vid.muted = true; vid.loop = true; vid.playsInline = true; vid.controls = true;
+          vid.setAttribute('playsinline', '');
+          vid.preload = 'none';
+          vid.dataset.src = thumb.dataset.src;
+          vid.setAttribute('aria-label', thumb.dataset.caption || 'Project video');
+          stage.appendChild(vid);
+          if (v.visible || byUser) v.play(byUser);
+        } else {
+          const img = document.createElement('img');
+          img.src = thumb.dataset.src;
+          img.alt = thumb.dataset.caption || '';
+          if (thumb.dataset.fit === 'diagram') img.className = 'diagram';
+          stage.appendChild(img);
         }
+      };
+      v.play = (byUser) => {
+        const vid = stage.querySelector('video');
+        if (!vid) return;
+        if (!vid.src) { vid.preload = 'metadata'; vid.src = vid.dataset.src; vid.load(); }
+        if (reduceMotion && !byUser) return;  // with reduced motion, show the first frame and let the visitor press play
+        const p = vid.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      v.pause = () => {
+        const vid = stage.querySelector('video');
+        if (vid && vid.src) vid.pause();
+      };
+
+      thumbs.forEach(t => t.addEventListener('click', () => { if (t !== v.current) v.show(t, true); }));
+      media._viewer = v;
+      v.show(thumbs[0]);
+      return v;
+    });
+
+    const mediaObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const v = entry.target._viewer;
+        v.visible = entry.isIntersecting;
+        v.visible ? v.play() : v.pause();
       });
-    }, { rootMargin: '300px 0px' });
-    lazyVideos.forEach(v => videoObserver.observe(v));
+    }, { rootMargin: '200px 0px' });
+    viewers.forEach(v => mediaObserver.observe(v.media));
 
     // Gallery carousel
     const track = document.getElementById('galleryTrack');
